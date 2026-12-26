@@ -20,6 +20,13 @@ h1{font-weight:300;font-size:clamp(35px,5.3vw,78px);line-height:1.08;letter-spac
 .zeich{background:#edefec;padding:90px 0}.zeich .w{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:end}.zeich img{width:100%;mix-blend-mode:multiply}.zeich figure+figure img{aspect-ratio:7/4;object-fit:cover}.zeich figcaption{padding-top:12px}
 .kon{background:#a8401f;color:#fff;padding:90px 0}.kon .w{display:grid;grid-template-columns:5fr 7fr;gap:60px}.kon a.gr{font-size:clamp(22px,2.9vw,40px);font-weight:300;letter-spacing:-.02em;display:block;text-decoration-thickness:1px}.kon a:hover{text-decoration-thickness:3px}.kon p{margin-top:24px}.fuss{background:#a8401f;color:#fff}
 @media(max-width:760px){.logo{font-size:20px}.top .w{height:62px}h1{padding:30px 0 40px}.werk,.mehr,.zeich .w,.kon .w{grid-template-columns:1fr;gap:26px}.blick{display:none}.werk li{padding-bottom:26px}.werk li img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.werk li button{border:0;font-size:20px;padding:10px 0 0!important}.werk li{display:flex;flex-direction:column-reverse}.mehr{padding:40px 0 60px}.zeich,.kon{padding:56px 0}}
+@media(hover:hover){.kn:active,.tel:active,button:active{transform:scale(.97)}
+.werk ul:hover li:not(.an) button{color:#6a706d}.top nav a,.te{transition:color .15s}
+.blick img{transform:scale(1.07);transition:opacity .35s,transform .9s cubic-bezier(.2,.8,.2,1)}.blick img.an{transform:scale(1.07) translate(var(--x,0),var(--y,0))}
+.mehr p:hover .te{color:#767c79}.mehr p .te:hover{color:#a8401f}
+.zeich figure{transition:background-color .3s,box-shadow .3s,color .3s}.zeich img{transition:filter .3s}.zeich figure:hover{background:#1c3f66;box-shadow:0 0 0 14px #1c3f66;color:#fff}.zeich figure:hover img{filter:invert(1) grayscale(1);mix-blend-mode:screen}
+.kon a.gr{transition:padding .25s cubic-bezier(.2,.8,.2,1)}.kon a.gr:hover{padding-left:20px}
+}
 </style></head>
 <body><a class="skip" href="#inhalt">Skip to content</a>
 <header class="top"><div class="w"><a class="logo" href="#">Chambers Architecture</a><nav><a href="#projects">Projects</a><a href="#drawings">Drawings</a><a href="#contact">Contact</a><a class="tel nb" href="tel:+19372230096">937-223-0096</a></nav></div></header>
@@ -37,7 +44,7 @@ h1{font-weight:300;font-size:clamp(35px,5.3vw,78px);line-height:1.08;letter-spac
 <li data-k="commercial"><button>Square One, Dayton<span>Commercial</span></button><img src="assets/sqone.webp" width="736" height="488" alt="Salon interior" loading="lazy"></li>
 <li data-k="public"><button>Dayton Aviation Heritage NPS Headquarters<span>Public</span></button><img src="assets/nps.webp" width="642" height="486" alt="Red brick house with a porch" loading="lazy"></li>
 </ul><div class="blick" aria-hidden="true"><div></div><p><span></span><span></span></p></div></div>
-<section class="mehr"><h2>More than 30 projects, from a church bell to a candy store</h2><p>Basically British, Coco’s Bistro, Esther Price Candies in Clayton, LexisNexis Lunchroom, Saint John’s Church Bell, Sugar Creek Presbyterian Church, Contemporary Hillside Residence, Study Addition, Rancho La Cuna and Island MetroPark.</p></section></div>
+<section class="mehr"><h2>More than 30 projects, from a church bell to a candy store</h2><p>Basically British, Coco’s Bistro, Esther Price Candies in Clayton, LexisNexis Lunchroom, Saint John’s Church Bell, Sugar Creek Presbyterian Church, Contemporary Hillside Residence, Study Addition, Rancho La Cuna, and Island MetroPark.</p></section></div>
 <section class="zeich" id="drawings"><div class="w"><figure><img src="assets/barlake.webp" width="736" height="490" alt="Elevation drawing of a cottage on a slope" loading="lazy"><figcaption>In progress: Bar Lake Cottage</figcaption></figure><figure><img src="assets/tadmor.webp" width="728" height="486" alt="Front elevation of a display shelter" loading="lazy"><figcaption>In progress: Tadmor Station</figcaption></figure></div></section>
 <section class="kon" id="contact"><div class="w"><h2>Talk to us about your project</h2><div><a class="gr" href="tel:+19372230096">937-223-0096</a><a class="gr" href="mailto:cchambers@chambers-architecture.com">cchambers@<wbr>chambers-architecture.com</a><p>208 Brown Street, Dayton, Ohio 45402. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chambers%20Architecture%2C%20208%20Brown%20St%2C%20Dayton%2C%20OH%2045402">Get directions</a></p></div></div></section></main>
 <footer class="fuss"><div class="w"><span>Design draft by MOS Webdesign, not the official website. Logo and photos belong to Chambers Architecture.</span><a href="https://mos-webdesign.de/impressum.html">Legal notice</a><a href="https://mos-webdesign.de/datenschutz.html">Privacy</a></div></footer>
@@ -55,6 +62,7 @@ const li=$$('.werk li'),bx=$('.blick div'),bp=$$('.blick p span'),gross=li.map(l
 const zeig=n=>{li.forEach((l,i)=>l.classList.toggle('an',i===n));gross.forEach((g,i)=>g.classList.toggle('an',i===n));const b=li[n].querySelector('button');bp[0].textContent=b.firstChild.textContent;bp[1].textContent=b.lastChild.textContent};
 li.forEach((l,i)=>{const b=l.querySelector('button');b.onmouseenter=b.onfocus=b.onclick=()=>zeig(i)});zeig(0);
 const hb=$$('h1 button');hb.forEach(b=>b.onclick=()=>{const an=b.getAttribute('aria-pressed')==='true';drueck(hb,an?null:b);li.forEach(l=>l.hidden=!an&&l.dataset.k!==b.textContent.toLowerCase());zeig(li.findIndex(l=>!l.hidden))});
+const teil=(q,re)=>{const p=$(q);p.innerHTML=p.textContent.split(re).map(t=>'<span class="te">'+t.replace(/&/g,'&amp;')+'</span>').join(' ')};teil('.mehr p',/(?<=[,]) | and (?=Island)/);const bd=$('.blick div');bd.onpointermove=e=>{const r=bd.getBoundingClientRect();bd.style.setProperty('--x',((.5-(e.clientX-r.left)/r.width)*6).toFixed(2)+'%');bd.style.setProperty('--y',((.5-(e.clientY-r.top)/r.height)*6).toFixed(2)+'%')};
 
 </script>
 </body></html>
